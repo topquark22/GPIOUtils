@@ -18,8 +18,14 @@ Schmitt::Schmitt(uint8_t pin, int center, int hysteresis,
 }
 
 void Schmitt::begin() {
-  // analog pins don't strictly need pinMode, but keeping convention is fine
+  // Analog-only AVR inputs (e.g. Nano A6/A7) have no digital GPIO mapping.
+#if defined(ARDUINO_ARCH_AVR) && defined(NUM_DIGITAL_PINS)
+  if (pin_ < NUM_DIGITAL_PINS) {
+    pinMode(pin_, INPUT);
+  }
+#else
   pinMode(pin_, INPUT);
+#endif
 
   // Initialize state based on current reading (optional but usually desired)
   int v = analogRead(pin_);

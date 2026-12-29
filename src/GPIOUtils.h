@@ -63,8 +63,8 @@
  */
 static inline uint8_t adcToU8(uint16_t adc)
 {
-  // Scale by 255/1023 with rounding
-  return (adc * 255u + 511u) / 1023u;
+  // Scale by 255/1023 with rounding, using at least 32-bit arithmetic on AVR.
+  return (adc * 255UL + 511UL) / 1023UL;
 }
 
 /**

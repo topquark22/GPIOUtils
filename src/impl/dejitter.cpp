@@ -18,7 +18,14 @@ Dejitter::Dejitter(uint8_t pin, int deadband, int snap)
   initialized_(false) {}
 
 void Dejitter::begin() {
+  // Analog-only AVR inputs (e.g. Nano A6/A7) have no digital GPIO mapping.
+#if defined(ARDUINO_ARCH_AVR) && defined(NUM_DIGITAL_PINS)
+  if (pin_ < NUM_DIGITAL_PINS) {
+    pinMode(pin_, INPUT);
+  }
+#else
   pinMode(pin_, INPUT);
+#endif
   value_ = analogRead(pin_);
   initialized_ = true;
 }
